@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arraiá AHEAD 26/06 - Quem Leva o Quê?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 40px 20px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #2d2d2d;
+            font-weight: 500;
+        }
+
+        .banners {
+            position: absolute;
+            width: 100%;
+            top: 20px;
+            left: 0;
+            display: flex;
+            justify-content: space-around;
+            font-size: 40px;
+            opacity: 0.8;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-section h2 {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #1a1a1a;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .list-section {
+            background: white;
+            padding: 30px 25px;
+            border-top: 3px solid #FFD700;
+        }
+
+        .list-section h2 {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .list-item {
+            background: #f9f9f9;
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .list-item:hover {
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .item-dish {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            min-width: auto;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(255, 107, 107, 0.4);
+        }
+
+        .counter {
+            background: #FFD700;
+            color: #1a1a1a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer {
+            background: white;
+            padding: 20px 25px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 13px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banners">
+        <span>🎉</span>
+        <span>🎊</span>
+        <span>🌾</span>
+        <span>🎉</span>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌽 Arraiá AHEAD 26/06</h1>
+            <p>Quem leva o quê?</p>
+        </div>
+
+        <div class="form-section">
+            <h2>Adicione seu prato ou bebida</h2>
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    placeholder="Seu nome"
+                    autocomplete="name"
+                />
+                <input 
+                    type="text" 
+                    id="dishInput" 
+                    placeholder="Prato ou bebida (ex: Carne maluca, Refrigerante, Bolo)"
+                    autocomplete="off"
+                />
+                <button onclick="addItem()">+ Adicionar à lista</button>
+            </div>
+        </div>
+
+        <div class="list-section">
+            <h2>Confirmados:</h2>
+            <div id="counter" class="counter" style="display:none;"></div>
+            <div id="listContainer">
+                <div class="empty-state">Carregando...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            ✨ Compartilhe este link com o grupo para todos poderem adicionar seus itens
+        </div>
+    </div>
+
+    <script>
+        function loadList() {
+            const items = JSON.parse(localStorage.getItem('arraia-list') || '[]');
+            displayList(items);
+        }
+
+        function displayList(items) {
+            const container = document.getElementById('listContainer');
+            const counter = document.getElementById('counter');
+
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-state">Ninguém confirmou ainda 👀<br><br>Seja o primeiro a confirmar!</div>';
+                counter.style.display = 'none';
+                return;
+            }
+
+            counter.style.display = 'inline-block';
+            counter.textContent = `${items.length} pessoa${items.length !== 1 ? 's' : ''} confirmada${items.length !== 1 ? 's' : ''}`;
+
+            container.innerHTML = items.map((item, idx) => `
+                <div class="list-item">
+                    <div class="item-info">
+                        <div class="item-name">${escapeHtml(item.name)}</div>
+                        <div class="item-dish">📦 ${escapeHtml(item.dish)}</div>
+                    </div>
+                    <button class="delete-btn" onclick="removeItem(${idx})">✕ Remover</button>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function addItem() {
+            const name = document.getElementById('nameInput').value.trim();
+            const dish = document.getElementById('dishInput').value.trim();
+
+            if (!name || !dish) {
+                alert('Por favor, preencha seu nome e o prato/bebida que vai levar!');
+                return;
+            }
+
+            const items = JSON.parse(localStorage.getItem('arraia-list') || '[]');
+            items.push({ name, dish, timestamp: new Date().toISOString() });
+            localStorage.setItem('arraia-list', JSON.stringify(items));
+
+            document.getElementById('nameInput').value = '';
+            document.getElementById('dishInput').value = '';
+            document.getElementById('nameInput').focus();
+
+            loadList();
+        }
+
+        function removeItem(idx) {
+            if (confirm('Tem certeza que deseja remover este item?')) {
+                const items = JSON.parse(localStorage.getItem('arraia-list') || '[]');
+                items.splice(idx, 1);
+                localStorage.setItem('arraia-list', JSON.stringify(items));
+                loadList();
+            }
+        }
+
+        // Permite adicionar com Enter
+        document.getElementById('dishInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addItem();
+            }
+        });
+
+        // Carrega a lista ao abrir
+        loadList();
+
+        // Atualiza a cada 1 segundo para simular tempo real
+        setInterval(loadList, 1000);
+    </script>
+</body>
+</html>
